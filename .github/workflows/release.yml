@@ -91,8 +91,7 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
-          cache: gradle
+          java-version: 21
 
       - name: Write expo-app/.env.local
         run: |
@@ -131,7 +130,7 @@ jobs:
 
       - name: Build the APK
         working-directory: expo-app/android
-        run: ./gradlew :app:assembleRelease --console=plain --no-daemon
+        run: ./gradlew :app:assembleRelease --console=plain --no-daemon --refresh-dependencies
 
       - name: Name the APK
         run: |
