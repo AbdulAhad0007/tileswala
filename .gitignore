@@ -1,0 +1,26 @@
+# Secrets & local env
+.env
+.env.local
+.env.*.local
+expo-app/.env
+expo-app/.env.local
+expo-app/.env.*.local
+local.properties
+*.jks
+*.keystore
+
+# Node / Expo
+node_modules/
+expo-app/node_modules/
+expo-app/.expo/
+expo-app/dist/
+expo-app/android/
+expo-app/ios/
+
+# Gradle / Android
+.gradle/
+build/
+app/build/
+*.iml
+.idea/
+.DS_Store

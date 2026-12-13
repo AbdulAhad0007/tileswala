@@ -1,0 +1,153 @@
+# Publishes a GitHub Release with Tileswala-releaseversion.apk when version is bumped or triggered manually.
+name: Release APK
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - expo-app/app.json
+      - expo-app/package.json
+      - .github/workflows/release.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  check-version:
+    runs-on: ubuntu-latest
+    outputs:
+      should_release: ${{ steps.check.outputs.should_release }}
+      version: ${{ steps.check.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Compare versions with the previous commit
+        id: check
+        env:
+          BEFORE: ${{ github.event.before }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          app_now=$(jq -r '.expo.version' expo-app/app.json)
+          pkg_now=$(jq -r '.version' expo-app/package.json)
+
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            should_release=true
+            echo "Manual release triggered for v$app_now."
+          else
+            if git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+              app_before=$(git show "$BEFORE:expo-app/app.json" 2>/dev/null | jq -r '.expo.version' || echo "")
+              pkg_before=$(git show "$BEFORE:expo-app/package.json" 2>/dev/null | jq -r '.version' || echo "")
+            else
+              app_before=""
+              pkg_before=""
+            fi
+
+            should_release=false
+            if [ "$app_now" = "$app_before" ] && [ "$pkg_now" = "$pkg_before" ]; then
+              echo "Version unchanged ($app_now). Nothing to release."
+            elif [ "$app_now" != "$pkg_now" ]; then
+              echo "::warning::Versions don't match (app.json $app_now, package.json $pkg_now)."
+            elif git ls-remote --exit-code --tags origin "refs/tags/v$app_now" >/dev/null; then
+              echo "::warning::Release v$app_now already exists. Use a new version number."
+            else
+              should_release=true
+              echo "Releasing v$app_now."
+            fi
+          fi
+
+          echo "should_release=$should_release" >> "$GITHUB_OUTPUT"
+          echo "version=$app_now" >> "$GITHUB_OUTPUT"
+
+  release:
+    needs: check-version
+    if: needs.check-version.outputs.should_release == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: expo-app
+    env:
+      ENV_LOCAL_CONTENT: ${{ secrets.ENV_LOCAL }}
+      VERSION: ${{ needs.check-version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: expo-app/package-lock.json
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+
+      - name: Write expo-app/.env.local
+        run: |
+          if [ -n "$ENV_LOCAL_CONTENT" ]; then
+            printf '%s\n' "$ENV_LOCAL_CONTENT" > .env.local
+          else
+            echo "::warning::ENV_LOCAL secret is empty; using public AdMob fallback config."
+            cat <<'EOF' > .env.local
+          EXPO_PUBLIC_GAME_ID="tileswala"
+          EXPO_PUBLIC_ADMOB_USE_TEST_IDS="true"
+          EXPO_PUBLIC_ADMOB_APP_ID_ANDROID="ca-app-pub-1204260790574421~7079530079"
+          EXPO_PUBLIC_ADMOB_BANNER_ANDROID="ca-app-pub-1204260790574421/2247819883"
+          EXPO_PUBLIC_ADMOB_INTERSTITIAL_ANDROID="ca-app-pub-1204260790574421/7295152490"
+          EXPO_PUBLIC_ADMOB_REWARDED_ANDROID="ca-app-pub-1204260790574421/3006367789"
+          EXPO_PUBLIC_ADMOB_NATIVE_ANDROID="ca-app-pub-1204260790574421/7085213592"
+          EOF
+          fi
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck and test
+        run: |
+          npx tsc --noEmit
+          node --test src/ads/__tests__/adsVerification.mjs
+
+      - name: Set the Android version code
+        run: |
+          jq --argjson code "$((GITHUB_RUN_NUMBER + 1))" '.expo.android.versionCode = $code' app.json > app.json.tmp
+          mv app.json.tmp app.json
+
+      - name: Generate the Android project
+        run: npx expo prebuild --platform android --no-install
+        env:
+          CI: 1
+
+      - name: Build the APK
+        working-directory: expo-app/android
+        run: ./gradlew :app:assembleRelease --console=plain --no-daemon
+
+      - name: Name the APK
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk "Tileswala-releaseversion.apk"
+          cp android/app/build/outputs/apk/release/app-release.apk "Tileswala-v$VERSION.apk"
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Tileswala-releaseversion
+          path: expo-app/Tileswala-releaseversion.apk
+
+      - name: Publish the release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ env.VERSION }}
+          name: TilesWala v${{ env.VERSION }}
+          generate_release_notes: true
+          files: |
+            expo-app/Tileswala-releaseversion.apk
+            expo-app/Tileswala-v${{ env.VERSION }}.apk
+          fail_on_unmatched_files: true

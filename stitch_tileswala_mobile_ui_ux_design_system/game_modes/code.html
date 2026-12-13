@@ -1,0 +1,242 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TilesWala — Game Modes</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8C78D9',
+        'on-primary': '#151820',
+        'secondary': '#5DBDB2',
+        'on-secondary': '#151820',
+        'success': '#72C79A',
+        'on-success': '#151820',
+        'warning': '#F2BD68',
+        'on-warning': '#151820',
+        'error': '#E87983',
+        'on-error': '#151820',
+        'tile-lavender': '#C4B5FD',
+        'tile-mint': '#A7F3D0',
+        'tile-sky': '#BAE6FD',
+        'tile-peach': '#FED7AA',
+        'tile-coral': '#FECACA',
+        'tile-yellow': '#FEF08A',
+        'tile-turquoise': '#99F6E4',
+        'tile-purple': '#DDD6FE',
+        'tile-ink': '#151820',
+        'light-surface': '#F5F3EF',
+        'light-on-surface': '#151820',
+        'light-surface-container-low': '#ECE9E2',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-high': '#E5E1D8',
+        'light-surface-container-highest': '#DAD5CA',
+        'light-on-surface-variant': '#4D5566',
+        'light-outline': '#9BA3B4',
+        'light-outline-variant': '#D5D0C5',
+        'light-grid-cell': '#EAE6DD',
+        'light-grid-cell-border': '#D5D0C5',
+        'dark-surface': '#151820',
+        'dark-on-surface': '#F3F5FA',
+        'dark-surface-container-low': '#1B1F2A',
+        'dark-surface-container': '#202631',
+        'dark-surface-container-high': '#252C38',
+        'dark-surface-container-highest': '#2F3847',
+        'dark-on-surface-variant': '#A8B0C2',
+        'dark-outline': '#495368',
+        'dark-outline-variant': '#313A4B',
+        'dark-grid-cell': '#1D222D',
+        'dark-grid-cell-border': '#2E3646',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'tap-feedback': '100ms',
+        'tile-lock': '180ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'tap-feedback': '0ms',
+        'tile-lock': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap-feedback': 'ease-out',
+        'tile-lock': 'cubic-bezier(0.2, 0.9, 0.3, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&amp;family=Red+Hat+Text:wght@600;700&amp;family=Source+Code+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto flex flex-col px-page-margin py-gutter-md gap-gutter-md" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="flex items-center justify-between gap-gutter-sm">
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Back to Home" class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </button>
+      <div class="flex flex-col items-center">
+        <h1 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Game Modes</h1>
+        <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">7 Ways to Play TilesWala</span>
+      </div>
+      <div class="w-11 h-11"></div>
+    </header>
+
+    <!-- All 7 Mode Cards -->
+    <main class="flex flex-col gap-gutter-sm pb-gutter-md">
+
+      <!-- 1. Classic Mode -->
+      <a href="#classic" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container-high border border-primary flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-11 h-11 rounded-md bg-tile-lavender text-tile-ink flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1;">grid_on</span>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Classic Mode</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">12,000 handcrafted rectangle puzzles.</p>
+          </div>
+        </div>
+        <span class="px-gutter-sm py-0.5 rounded-full bg-success text-on-success font-label text-label-sm shrink-0" data-design-text-token="label-sm">OPEN</span>
+      </a>
+
+      <!-- 2. Time Attack -->
+      <a href="#time-attack" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-11 h-11 rounded-md bg-tile-peach text-tile-ink flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1;">timer</span>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Time Attack</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Solve as many boards as possible in 3 minutes.</p>
+          </div>
+        </div>
+        <span class="material-symbols-outlined text-tile-lavender shrink-0">chevron_right</span>
+      </a>
+
+      <!-- 3. Survival Mode -->
+      <a href="#survival" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-11 h-11 rounded-md bg-tile-coral text-tile-ink flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1;">favorite</span>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Survival Mode</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">3 lives across escalating grid sizes.</p>
+          </div>
+        </div>
+        <span class="material-symbols-outlined text-tile-lavender shrink-0">chevron_right</span>
+      </a>
+
+      <!-- 4. Perfect Solve -->
+      <a href="#perfect-solve" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-11 h-11 rounded-md bg-tile-mint text-tile-ink flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1;">verified</span>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Perfect Solve</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Zero mistakes, zero hints, double coin rewards.</p>
+          </div>
+        </div>
+        <span class="material-symbols-outlined text-tile-lavender shrink-0">chevron_right</span>
+      </a>
+
+      <!-- 5. No Timer / Relax Mode -->
+      <a href="#relax" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-11 h-11 rounded-md bg-tile-sky text-tile-ink flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1;">spa</span>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Relax Mode</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">No clock, no pressure—pure logic focus.</p>
+          </div>
+        </div>
+        <span class="material-symbols-outlined text-tile-lavender shrink-0">chevron_right</span>
+      </a>
+
+      <!-- 6. Daily Challenge -->
+      <a href="#daily" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-11 h-11 rounded-md bg-tile-turquoise text-tile-ink flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1;">calendar_today</span>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Daily Challenge</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">One global board every day with streak rewards.</p>
+          </div>
+        </div>
+        <span class="px-gutter-sm py-0.5 rounded-full bg-secondary text-on-secondary font-label text-label-sm shrink-0" data-design-text-token="label-sm">NEW</span>
+      </a>
+
+      <!-- 7. Boss Levels (Locked until Lv 50) -->
+      <div role="button" tabindex="-1" aria-disabled="true" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-11 h-11 rounded-md bg-tile-yellow text-tile-ink flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1;">crown</span>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Boss Levels</h2>
+            <p class="font-body text-body-sm text-warning" data-design-text-token="body-sm">Reach Level 50 in any board to unlock.</p>
+          </div>
+        </div>
+        <span class="material-symbols-outlined text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">lock</span>
+      </div>
+
+    </main>
+  </div>
+
+
+</body></html>

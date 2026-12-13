@@ -1,0 +1,270 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TilesWala — Gameplay</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8C78D9',
+        'on-primary': '#151820',
+        'secondary': '#5DBDB2',
+        'on-secondary': '#151820',
+        'success': '#72C79A',
+        'on-success': '#151820',
+        'warning': '#F2BD68',
+        'on-warning': '#151820',
+        'error': '#E87983',
+        'on-error': '#151820',
+        'tile-lavender': '#C4B5FD',
+        'tile-mint': '#A7F3D0',
+        'tile-sky': '#BAE6FD',
+        'tile-peach': '#FED7AA',
+        'tile-coral': '#FECACA',
+        'tile-yellow': '#FEF08A',
+        'tile-turquoise': '#99F6E4',
+        'tile-purple': '#DDD6FE',
+        'tile-ink': '#151820',
+        'light-surface': '#F5F3EF',
+        'light-on-surface': '#151820',
+        'light-surface-container-low': '#ECE9E2',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-high': '#E5E1D8',
+        'light-surface-container-highest': '#DAD5CA',
+        'light-on-surface-variant': '#4D5566',
+        'light-outline': '#9BA3B4',
+        'light-outline-variant': '#D5D0C5',
+        'light-grid-cell': '#EAE6DD',
+        'light-grid-cell-border': '#D5D0C5',
+        'dark-surface': '#151820',
+        'dark-on-surface': '#F3F5FA',
+        'dark-surface-container-low': '#1B1F2A',
+        'dark-surface-container': '#202631',
+        'dark-surface-container-high': '#252C38',
+        'dark-surface-container-highest': '#2F3847',
+        'dark-on-surface-variant': '#A8B0C2',
+        'dark-outline': '#495368',
+        'dark-outline-variant': '#313A4B',
+        'dark-grid-cell': '#1D222D',
+        'dark-grid-cell-border': '#2E3646',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'tap-feedback': '100ms',
+        'tile-lock': '180ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'tap-feedback': '0ms',
+        'tile-lock': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap-feedback': 'ease-out',
+        'tile-lock': 'cubic-bezier(0.2, 0.9, 0.3, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&amp;family=Red+Hat+Text:wght@600;700&amp;family=Source+Code+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased select-none">
+  <div class="min-h-[884px] w-full max-w-md mx-auto flex flex-col justify-between px-page-margin py-gutter-md gap-gutter-md" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- TOP HUD: Pause, Level Info, Timer, Score -->
+    <header class="flex items-center justify-between gap-gutter-sm">
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Pause game" class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant">
+        <span class="material-symbols-outlined">pause</span>
+      </button>
+
+      <div class="flex flex-col items-center">
+        <span class="font-label text-label-sm text-secondary uppercase" data-design-text-token="label-sm">Medium · 6×6</span>
+        <h1 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="title-lg">Level 48</h1>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <!-- Timer Pill -->
+        <div class="px-gutter-sm py-gutter-xs rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex items-center gap-1">
+          <span class="material-symbols-outlined text-warning text-title-md">timer</span>
+          <span class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-md">01:42</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Live Status Strip: Score, Mistakes, Combo -->
+    <section class="flex items-center justify-between px-gutter-md py-gutter-xs rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="flex items-center gap-1.5">
+        <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">SCORE</span>
+        <span class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-md">2,480</span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">MISTAKES</span>
+        <span class="font-mono text-mono-md text-success tabular-nums" data-design-text-token="mono-md">0 / 3</span>
+      </div>
+      <span class="px-gutter-sm py-0.5 rounded-full bg-secondary text-on-secondary font-mono text-label-sm tabular-nums" data-design-text-token="label-sm">×3 COMBO</span>
+    </section>
+
+    <!-- CENTER: 6x6 Interactive Puzzle Grid (Rectangle-Drawing Mechanic) -->
+    <main class="flex flex-col items-center justify-center gap-gutter-sm my-auto">
+      <!-- Live Drag Feedback Pill -->
+      <div class="flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-primary">
+        <span class="material-symbols-outlined text-primary text-title-md">touch_app</span>
+        <span id="drag-status" class="font-mono text-label-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="label-md">Drawing 6: Area 6 / 6 · Valid!</span>
+      </div>
+
+      <!-- 6x6 Board Container -->
+      <div id="puzzle-board" class="relative w-full aspect-square p-2 rounded-lg bg-light-surface-container dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+        <!-- Base 6x6 Grid Cells -->
+        <div class="grid grid-cols-6 grid-rows-6 gap-1.5 w-full h-full">
+          <!-- Row 0 -->
+          <div class="rounded bg-light-grid-cell dark:bg-dark-grid-cell border border-light-grid-cell-border dark:border-dark-grid-cell-border"></div>
+          <div class="rounded bg-light-grid-cell dark:bg-dark-grid-cell border border-light-grid-cell-border dark:border-dark-grid-cell-border"></div>
+          <div class="rounded bg-light-grid-cell dark:bg-dark-grid-cell border border-light-grid-cell-border dark:border-dark-grid-cell-border"></div>
+          <div class="rounded bg-light-grid-cell dark:bg-dark-grid-cell border border-light-grid-cell-border dark:border-dark-grid-cell-border"></div>
+          <div class="rounded bg-light-grid-cell dark:bg-dark-grid-cell border border-light-grid-cell-border dark:border-dark-grid-cell-border"></div>
+          <div class="rounded bg-light-grid-cell dark:bg-dark-grid-cell border border-light-grid-cell-border dark:border-dark-grid-cell-border"></div>
+
+          <!-- Row 1 -->
+          <div class="rounded bg-light-grid-cell dark:bg-dark-grid-cell border border-light-grid-cell-border dark:border-dark-grid-cell-border"></div>
+          <div class="rounded bg-light-grid-cell dark:bg-dark-grid-cell border border-light-grid-cell-border dark:border-dark-grid-cell-border"></div>
+          <div class="rounded bg-light-grid-cell dark:bg-dark-grid-cell border border-light-grid-cell-border dark:border-dark-grid-cell-border"></div>
+          <div class="rounded bg-light-grid-cell dark:bg-dark-grid-cell border border-light-grid-cell-border dark:border-dark-grid-cell-border"></div>
+          <div class="rounded bg-light-grid-cell dark:bg-dark-grid-cell border border-light-grid-cell-border dark:border-dark-grid-cell-border"></div>
+          <div class="rounded bg-light-grid-cell dark:bg-dark-grid-cell border border-light-grid-cell-border dark:border-dark-grid-cell-border"></div>
+
+          <!-- Row 2 -->
+          <div class="rounded bg-light-grid-cell dark:bg-dark-grid-cell border border-light-grid-cell-border dark:border-dark-grid-cell-border"></div>
+          <div class="rounded bg-light-grid-cell dark:bg-dark-grid-cell border border-light-grid-cell-border dark:border-dark-grid-cell-border"></div>
+          <div class="rounded bg-light-grid-cell dark:bg-dark-grid-cell border border-light-grid-cell-border dark:border-dark-grid-cell-border"></div>
+          <div class="rounded bg-light-grid-cell dark:bg-dark-grid-cell border border-light-grid-cell-border dark:border-dark-grid-cell-border"></div>
+          <div class="rounded bg-light-grid-cell dark:bg-dark-grid-cell border border-light-grid-cell-border dark:border-dark-grid-cell-border"></div>
+          <div class="rounded bg-light-grid-cell dark:bg-dark-grid-cell border border-light-grid-cell-border dark:border-dark-grid-cell-border"></div>
+
+          <!-- Row 3 -->
+          <div class="rounded bg-light-grid-cell dark:bg-dark-grid-cell border border-light-grid-cell-border dark:border-dark-grid-cell-border"></div>
+          <div class="rounded bg-light-grid-cell dark:bg-dark-grid-cell border border-light-grid-cell-border dark:border-dark-grid-cell-border"></div>
+          <div class="rounded bg-light-grid-cell dark:bg-dark-grid-cell border border-light-grid-cell-border dark:border-dark-grid-cell-border"></div>
+          <div class="rounded bg-light-grid-cell dark:bg-dark-grid-cell border border-light-grid-cell-border dark:border-dark-grid-cell-border"></div>
+          <div class="rounded bg-light-grid-cell dark:bg-dark-grid-cell border border-light-grid-cell-border dark:border-dark-grid-cell-border"></div>
+          <div class="rounded bg-light-grid-cell dark:bg-dark-grid-cell border border-light-grid-cell-border dark:border-dark-grid-cell-border"></div>
+
+          <!-- Row 4 (Unsolved numbered cell '4' at c1) -->
+          <div class="rounded bg-light-grid-cell dark:bg-dark-grid-cell border border-light-grid-cell-border dark:border-dark-grid-cell-border"></div>
+          <div class="rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border-2 border-light-outline dark:border-dark-outline flex items-center justify-center font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">4</div>
+          <div class="rounded bg-light-grid-cell dark:bg-dark-grid-cell border border-light-grid-cell-border dark:border-dark-grid-cell-border"></div>
+          <div class="rounded bg-light-grid-cell dark:bg-dark-grid-cell border border-light-grid-cell-border dark:border-dark-grid-cell-border"></div>
+          <div class="rounded bg-light-grid-cell dark:bg-dark-grid-cell border border-light-grid-cell-border dark:border-dark-grid-cell-border"></div>
+          <div class="rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border-2 border-light-outline dark:border-dark-outline flex items-center justify-center font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">3</div>
+
+          <!-- Row 5 (Unsolved numbered cell '6' at c3) -->
+          <div class="rounded bg-light-grid-cell dark:bg-dark-grid-cell border border-light-grid-cell-border dark:border-dark-grid-cell-border"></div>
+          <div class="rounded bg-light-grid-cell dark:bg-dark-grid-cell border border-light-grid-cell-border dark:border-dark-grid-cell-border"></div>
+          <div class="rounded bg-light-grid-cell dark:bg-dark-grid-cell border border-light-grid-cell-border dark:border-dark-grid-cell-border"></div>
+          <div class="rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border-2 border-light-outline dark:border-dark-outline flex items-center justify-center font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">6</div>
+          <div class="rounded bg-light-grid-cell dark:bg-dark-grid-cell border border-light-grid-cell-border dark:border-dark-grid-cell-border"></div>
+          <div class="rounded bg-light-grid-cell dark:bg-dark-grid-cell border border-light-grid-cell-border dark:border-dark-grid-cell-border"></div>
+        </div>
+
+        <!-- Overlay Layer: Completed Pastel Rectangles + Active Finger-Drag Rectangle -->
+        <div class="absolute inset-2 grid grid-cols-6 grid-rows-6 gap-1.5 pointer-events-none">
+          <!-- 1. Completed Lavender 2x3 (r0..1, c0..2) -->
+          <div class="col-start-1 col-span-3 row-start-1 row-span-2 rounded bg-tile-lavender flex items-center justify-center font-headline text-headline-md text-tile-ink">6</div>
+
+          <!-- 2. Completed Mint 2x2 (r0..1, c3..4) -->
+          <div class="col-start-4 col-span-2 row-start-1 row-span-2 rounded bg-tile-mint flex items-center justify-center font-headline text-headline-md text-tile-ink">4</div>
+
+          <!-- 3. Completed Sky 3x1 (r0..2, c5) -->
+          <div class="col-start-6 col-span-1 row-start-1 row-span-3 rounded bg-tile-sky flex items-center justify-center font-headline text-headline-md text-tile-ink">3</div>
+
+          <!-- 4. Completed Peach 2x2 (r2..3, c0..1) -->
+          <div class="col-start-1 col-span-2 row-start-3 row-span-2 rounded bg-tile-peach flex items-center justify-center font-headline text-headline-md text-tile-ink">4</div>
+
+          <!-- 5. ACTIVE DRAG PREVIEW: 2x3 Rectangle (r2..3, c2..4) -->
+          <div class="col-start-3 col-span-3 row-start-3 row-span-2 rounded bg-primary/30 border-2 border-primary flex items-center justify-center relative">
+            <span class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">6</span>
+            <!-- Finger Drag Handle Indicator -->
+            <span class="absolute -bottom-1.5 -right-1.5 w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-body-sm">open_in_full</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-center" data-design-text-token="body-sm">
+        Drag from any numbered cell to stretch a rectangle matching its exact area.
+      </p>
+    </main>
+
+    <!-- BOTTOM POWER-UPS BAR -->
+    <footer class="grid grid-cols-3 gap-gutter-sm">
+      <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="flex items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-md rounded-md bg-light-surface-container dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface transition-transform duration-tap-feedback active:scale-95">
+        <span class="material-symbols-outlined text-title-lg">undo</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">Undo</span>
+      </button>
+
+      <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="flex items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-md rounded-md bg-secondary text-on-secondary transition-transform duration-tap-feedback active:scale-95">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;">lightbulb</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">Hint (3)</span>
+      </button>
+
+      <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="flex items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-md rounded-md bg-light-surface-container dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface transition-transform duration-tap-feedback active:scale-95">
+        <span class="material-symbols-outlined text-title-lg text-warning">more_time</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">+30s</span>
+      </button>
+    </footer>
+
+  </div>
+
+
+</body></html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TilesWala — Rewards &amp; Coins</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8C78D9',
+        'on-primary': '#151820',
+        'secondary': '#5DBDB2',
+        'on-secondary': '#151820',
+        'success': '#72C79A',
+        'on-success': '#151820',
+        'warning': '#F2BD68',
+        'on-warning': '#151820',
+        'error': '#E87983',
+        'on-error': '#151820',
+        'tile-lavender': '#C4B5FD',
+        'tile-mint': '#A7F3D0',
+        'tile-sky': '#BAE6FD',
+        'tile-peach': '#FED7AA',
+        'tile-coral': '#FECACA',
+        'tile-yellow': '#FEF08A',
+        'tile-turquoise': '#99F6E4',
+        'tile-purple': '#DDD6FE',
+        'tile-ink': '#151820',
+        'light-surface': '#F5F3EF',
+        'light-on-surface': '#151820',
+        'light-surface-container-low': '#ECE9E2',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-high': '#E5E1D8',
+        'light-surface-container-highest': '#DAD5CA',
+        'light-on-surface-variant': '#4D5566',
+        'light-outline': '#9BA3B4',
+        'light-outline-variant': '#D5D0C5',
+        'light-grid-cell': '#EAE6DD',
+        'light-grid-cell-border': '#D5D0C5',
+        'dark-surface': '#151820',
+        'dark-on-surface': '#F3F5FA',
+        'dark-surface-container-low': '#1B1F2A',
+        'dark-surface-container': '#202631',
+        'dark-surface-container-high': '#252C38',
+        'dark-surface-container-highest': '#2F3847',
+        'dark-on-surface-variant': '#A8B0C2',
+        'dark-outline': '#495368',
+        'dark-outline-variant': '#313A4B',
+        'dark-grid-cell': '#1D222D',
+        'dark-grid-cell-border': '#2E3646',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'tap-feedback': '100ms',
+        'tile-lock': '180ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'tap-feedback': '0ms',
+        'tile-lock': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap-feedback': 'ease-out',
+        'tile-lock': 'cubic-bezier(0.2, 0.9, 0.3, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&amp;family=Red+Hat+Text:wght@600;700&amp;family=Source+Code+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto flex flex-col px-page-margin py-gutter-md gap-gutter-md" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <header class="flex items-center justify-between gap-gutter-sm">
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Back to Home" class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </button>
+      <h1 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Rewards &amp; Coins</h1>
+      <div class="w-11 h-11"></div>
+    </header>
+
+    <main class="flex flex-col gap-gutter-md pb-gutter-lg">
+      <!-- Coin Balance Hero -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container-high border border-warning flex items-center justify-between">
+        <div class="flex flex-col gap-0.5">
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">YOUR BALANCE</span>
+          <span class="font-display text-display-lg-mobile text-warning tabular-nums" data-design-text-token="display-lg-mobile">1,420</span>
+        </div>
+        <span class="material-symbols-outlined text-display-lg text-warning" style="font-variation-settings: &#39;FILL&#39; 1;">monetization_on</span>
+      </section>
+
+      <!-- 7-Day Daily Login Track -->
+      <section class="p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-title-md" data-design-text-token="title-md">Daily Login Rewards</h2>
+          <span class="font-mono text-label-sm text-success" data-design-text-token="label-sm">Day 7 Ready</span>
+        </div>
+        <div class="grid grid-cols-4 gap-gutter-xs text-center">
+          <div class="p-gutter-xs rounded bg-success text-on-success font-mono text-label-sm" data-design-text-token="label-sm">D1 ✓</div>
+          <div class="p-gutter-xs rounded bg-success text-on-success font-mono text-label-sm" data-design-text-token="label-sm">D2 ✓</div>
+          <div class="p-gutter-xs rounded bg-success text-on-success font-mono text-label-sm" data-design-text-token="label-sm">D3 ✓</div>
+          <div class="p-gutter-xs rounded bg-success text-on-success font-mono text-label-sm" data-design-text-token="label-sm">D4 ✓</div>
+          <div class="p-gutter-xs rounded bg-success text-on-success font-mono text-label-sm" data-design-text-token="label-sm">D5 ✓</div>
+          <div class="p-gutter-xs rounded bg-success text-on-success font-mono text-label-sm" data-design-text-token="label-sm">D6 ✓</div>
+          <div class="col-span-2 p-gutter-xs rounded bg-primary text-on-primary font-mono text-label-sm" data-design-text-token="label-sm">D7: +150 Coins</div>
+        </div>
+      </section>
+
+      <!-- Fair Arcade Shop (Power-Ups & Themes Only) -->
+      <section class="flex flex-col gap-gutter-xs">
+        <h2 class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant px-1" data-design-text-token="label-md">SPEND COINS ON HELPFUL TOOLS</h2>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-secondary text-headline-md">lightbulb</span>
+            <span class="font-headline text-title-md" data-design-text-token="title-md">3× Hints</span>
+            <span class="font-mono text-label-md text-warning tabular-nums" data-design-text-token="label-md">150 Coins</span>
+          </div>
+          <div class="p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-tile-lavender text-headline-md">palette</span>
+            <span class="font-headline text-title-md" data-design-text-token="title-md">Theme Pack</span>
+            <span class="font-mono text-label-md text-warning tabular-nums" data-design-text-token="label-md">400 Coins</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recent Reward History -->
+      <section class="flex flex-col gap-gutter-xs">
+        <h2 class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant px-1" data-design-text-token="label-md">RECENT HISTORY</h2>
+        <div class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+          <div class="p-gutter-sm flex items-center justify-between">
+            <span class="font-body text-body-sm" data-design-text-token="body-sm">Level 48 Cleared (3★)</span>
+            <span class="font-mono text-mono-md text-success tabular-nums" data-design-text-token="mono-md">+45</span>
+          </div>
+          <div class="p-gutter-sm flex items-center justify-between">
+            <span class="font-body text-body-sm" data-design-text-token="body-sm">Daily Challenge #346</span>
+            <span class="font-mono text-mono-md text-success tabular-nums" data-design-text-token="mono-md">+120</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>
