@@ -2,7 +2,7 @@
   "expo": {
     "name": "TilesWala",
     "slug": "tileswala",
-    "version": "1.0.3",
+    "version": "1.0.4",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -31,6 +31,7 @@
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
+      "./plugins/withWorkManagerProguard",
       [
         "react-native-google-mobile-ads",
         {
