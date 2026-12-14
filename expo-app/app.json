@@ -40,6 +40,12 @@
           "delayAppMeasurementInit": true
         }
       ]
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "7c17a86d-0b95-42ee-a7ab-872cd049814c"
+      }
+    },
+    "owner": "ahadabdul9976"
   }
 }
