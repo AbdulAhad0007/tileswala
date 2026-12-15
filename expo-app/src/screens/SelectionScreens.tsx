@@ -147,7 +147,12 @@ export const LevelSelectionScreen: React.FC<{
         }
       />
 
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ maxHeight: 46, marginBottom: 10 }} contentContainerStyle={{ gap: 8 }}>
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        style={{ flexGrow: 0, minHeight: 50, marginBottom: 12 }}
+        contentContainerStyle={{ gap: 8, alignItems: 'center', paddingVertical: 4 }}
+      >
         {Array.from({ length: 20 }, (_, i) => {
           const active = i === chapter;
           return (
@@ -234,7 +239,15 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     borderRadius: 12,
   },
-  chapterChip: { paddingHorizontal: 14, paddingVertical: 8, borderRadius: 10, borderWidth: 1, justifyContent: 'center' },
+  chapterChip: {
+    minHeight: 38,
+    paddingHorizontal: 14,
+    paddingVertical: 9,
+    borderRadius: 10,
+    borderWidth: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   levelCell: {
     flex: 1,
     aspectRatio: 1,
