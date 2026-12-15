@@ -1,6 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
+import * as NativeSplashScreen from 'expo-splash-screen';
 import { BackHandler, StyleSheet, Text, View } from 'react-native';
+
+void NativeSplashScreen.preventAutoHideAsync().catch(() => {});
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { adManager } from './src/ads/AdManager';
 import { AppProvider, useApp } from './src/data/AppContext';
@@ -268,8 +271,12 @@ const MainRouter: React.FC = () => {
     }
   };
 
+  const onRootLayout = useCallback(() => {
+    void NativeSplashScreen.hideAsync().catch(() => {});
+  }, []);
+
   return (
-    <View style={{ flex: 1, backgroundColor: palette.surface }}>
+    <View onLayout={onRootLayout} style={{ flex: 1, backgroundColor: palette.surface }}>
       <StatusBar style={palette.isDark ? 'light' : 'dark'} />
       <View style={{ flex: 1 }}>
         {renderScreen()}

@@ -2,9 +2,10 @@
   "expo": {
     "name": "TilesWala",
     "slug": "tileswala",
-    "version": "1.0.4",
+    "version": "1.0.5",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
+    "backgroundColor": "#151820",
     "userInterfaceStyle": "automatic",
     "splash": {
       "image": "./assets/splash-icon.png",
@@ -38,6 +39,14 @@
           "androidAppId": "ca-app-pub-1204260790574421~7079530079",
           "iosAppId": "ca-app-pub-3940256099942544~1458002511",
           "delayAppMeasurementInit": true
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#151820",
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 180
         }
       ]
     ],
