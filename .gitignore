@@ -5,6 +5,8 @@
 expo-app/.env
 expo-app/.env.local
 expo-app/.env.*.local
+web/.env.local
+web/.vercel/
 local.properties
 *.jks
 *.keystore

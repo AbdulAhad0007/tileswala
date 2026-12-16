@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TilesWala — Smart Shikaku Logic Puzzle Game for Android</title>
+  <meta name="description" content="Play TilesWala, a minimalist Shikaku rectangle-drawing logic puzzle game with 12,000 levels, 7 game modes, Daily Challenges, Boss levels, and offline play." />
+  <meta name="keywords" content="TilesWala, Shikaku puzzle, number grid puzzle, logic puzzle game, Android puzzle game, brain training, rectangle puzzle" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://tileswala-web.vercel.app/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="TilesWala — Think Ahead. Draw Smart. Beat Every Level." />
+  <meta property="og:description" content="12,000 deterministic Shikaku logic puzzles across 3×3 to 10×10 grids, 7 game modes, Daily Challenges, and offline-first play." />
+  <meta property="og:url" content="https://tileswala-web.vercel.app/" />
+  <meta property="og:image" content="https://tileswala-web.vercel.app/assets/og-banner.png" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="TilesWala — Smart Shikaku Logic Puzzle Game" />
+  <meta name="twitter:description" content="Draw rectangles to match each number across 12,000 Shikaku puzzles." />
+  <meta name="twitter:image" content="https://tileswala-web.vercel.app/assets/og-banner.png" />
+
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=Red+Hat+Text:wght@600;700;800&family=Source+Code+Pro:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "TilesWala: Smart Tile Puzzle",
+    "url": "https://tileswala-web.vercel.app/",
+    "image": "https://tileswala-web.vercel.app/assets/icon.png",
+    "description": "Minimalist Shikaku rectangle-drawing logic puzzle game with 12,000 deterministic levels, 7 game modes, Daily Challenges, and Boss levels.",
+    "operatingSystem": "Android",
+    "applicationCategory": "GameApplication",
+    "genre": "Puzzle",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Abdul Ahad"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="/" class="brand">
+        <img src="/assets/icon.png" alt="TilesWala Logo" />
+        <span>TilesWala</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#modes">Game Modes</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+        <a href="/data-deletion">Data Deletion</a>
+      </nav>
+      <a href="https://play.google.com/store/apps/details?id=com.devfordevs.tileswala" class="btn btn-primary" target="_blank" rel="noopener">
+        Get on Google Play
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="pill">SHIKAKU LOGIC ARCADE · ANDROID</div>
+        <h1>Think Ahead. Draw Smart. Beat Every Level.</h1>
+        <p>
+          TilesWala is a minimalist tactile rectangle-drawing puzzle game. Drag from any numbered cell to form a rectangle matching its exact area—cover 100% of the board with zero overlaps.
+        </p>
+        <div class="hero-actions">
+          <a href="https://play.google.com/store/apps/details?id=com.devfordevs.tileswala" class="btn btn-primary" target="_blank" rel="noopener">
+            Download for Android
+          </a>
+          <a href="#features" class="btn btn-outline">Explore Features</a>
+        </div>
+
+        <div class="stats-strip">
+          <div class="stat-card">
+            <div class="stat-val">12,000</div>
+            <div class="stat-lbl">Logic Levels</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">4</div>
+            <div class="stat-lbl">Grid Sizes (3×3–10×10)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">7</div>
+            <div class="stat-lbl">Game Modes</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">100%</div>
+            <div class="stat-lbl">Offline Guest Play</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo-box">
+        <div class="demo-head">
+          <strong>Try Interactive 4×4 Demo</strong>
+          <span id="demo-status" class="demo-status">Drag across cells</span>
+        </div>
+        <div id="demo-board" class="board-4x4" aria-label="Interactive Shikaku 4x4 puzzle demo"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;">
+          <span style="font-size:12px;color:var(--muted);">Tap a colored tile to clear it</span>
+          <button id="demo-reset" class="btn btn-outline" style="padding:6px 12px;font-size:12px;">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <h2 class="section-title">Built for Pure Spatial Deduction</h2>
+      <p class="section-sub">No clutter, no guesswork—just crisp tactile rectangles, responsive touch controls, and deep progression.</p>
+      <div class="grid-3">
+        <div class="card">
+          <span class="badge" style="background:rgba(140,120,217,0.2);color:var(--lavender);">12,000 PUZZLES</span>
+          <h3>3 Difficulties × 4 Grids</h3>
+          <p>Progress independently across Easy, Medium, and Hard on 3×3, 4×4, 6×6, and 10×10 boards—1,000 deterministic levels each.</p>
+        </div>
+        <div class="card">
+          <span class="badge" style="background:rgba(242,189,104,0.2);color:var(--warning);">EVERY 50TH LEVEL</span>
+          <h3>Boss Challenges</h3>
+          <p>Face strict countdowns, single-mistake limits, and zero hints on Boss milestones to earn bonus rewards and 3★ mastery.</p>
+        </div>
+        <div class="card">
+          <span class="badge" style="background:rgba(93,189,178,0.2);color:var(--secondary);">CUSTOMIZE</span>
+          <h3>7 Themes & Marketplace</h3>
+          <p>Earn points as you solve to unlock Classic, Midnight, Ocean, Candy, Neon City, Crystal, and Space palettes plus power-ups.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="modes">
+      <h2 class="section-title">7 Distinct Game Modes</h2>
+      <p class="section-sub">Switch between timed arcade runs, no-mistake survival, or relaxed untimed logic anytime.</p>
+      <div class="grid-2">
+        <div class="card"><h3>Classic</h3><p>12,000 structured levels with 1–3★ ratings and best-time tracking.</p></div>
+        <div class="card"><h3>Daily Challenge</h3><p>One global seeded puzzle every 24 hours with a monthly calendar and 7-day streak chest.</p></div>
+        <div class="card"><h3>Time Attack & Survival</h3><p>Beat strict clocks or test your focus where a single mistake ends the run.</p></div>
+        <div class="card"><h3>Relax (No Timer) & Perfect Solve</h3><p>Unwind with zero pressure or aim for flawless, no-hint 3★ solves.</p></div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Can I play TilesWala offline without an account?</h3>
+          <p>Yes. All progress, stars, points, and themes are saved locally on your device from first launch. Account login and cloud sync are 100% optional.</p>
+        </div>
+        <div class="card">
+          <h3>How do I request account or cloud data deletion?</h3>
+          <p>Visit our <a href="/data-deletion" style="color:var(--lavender);text-decoration:underline;">Data Deletion page</a> for step-by-step instructions to remove local or cloud-synced data.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div>© 2026 TilesWala · Package <code>com.devfordevs.tileswala</code></div>
+      <div class="footer-links">
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+        <a href="/data-deletion">Data Deletion</a>
+        <a href="mailto:ahadabdul9976@gmail.com">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const clues = [
+        { r: 0, c: 1, v: 4 },
+        { r: 1, c: 2, v: 4 },
+        { r: 2, c: 0, v: 4 },
+        { r: 3, c: 3, v: 4 }
+      ];
+      const colors = ['#C4B5FD', '#A7F3D0', '#BAE6FD', '#FED7AA'];
+      const board = document.getElementById('demo-board');
+      const status = document.getElementById('demo-status');
+      const resetBtn = document.getElementById('demo-reset');
+
+      let placed = [];
+      let startCell = null;
+      let endCell = null;
+
+      function cellKey(r, c) { return r + '_' + c; }
+      const clueMap = Object.fromEntries(clues.map(x => [cellKey(x.r, x.c), x]));
+
+      function getBounds(a, b) {
+        return {
+          top: Math.min(a.r, b.r),
+          left: Math.min(a.c, b.c),
+          bottom: Math.max(a.r, b.r),
+          right: Math.max(a.c, b.c)
+        };
+      }
+
+      function overlaps(a, b) {
+        return a.left <= b.right && a.right >= b.left && a.top <= b.bottom && a.bottom >= b.top;
+      }
+
+      function contains(b, r, c) {
+        return r >= b.top && r <= b.bottom && c >= b.left && c <= b.right;
+      }
+
+      function area(b) {
+        return (b.right - b.left + 1) * (b.bottom - b.top + 1);
+      }
+
+      function render(errorBounds) {
+        board.innerHTML = '';
+        const sel = startCell && endCell ? getBounds(startCell, endCell) : null;
+        for (let r = 0; r < 4; r++) {
+          for (let c = 0; c < 4; c++) {
+            const div = document.createElement('div');
+            div.className = 'cell';
+            div.dataset.r = r;
+            div.dataset.c = c;
+            const clue = clueMap[cellKey(r, c)];
+            if (clue) {
+              div.classList.add('clue');
+              div.textContent = clue.v;
+            }
+            const locked = placed.find(p => contains(p.bounds, r, c));
+            if (locked) {
+              div.classList.add('locked');
+              div.style.background = locked.color;
+            } else if (errorBounds && contains(errorBounds, r, c)) {
+              div.classList.add('error');
+            } else if (sel && contains(sel, r, c)) {
+              div.classList.add('selecting');
+            }
+            board.appendChild(div);
+          }
+        }
+      }
+
+      function cellFromPoint(x, y) {
+        const el = document.elementFromPoint(x, y);
+        if (el && el.dataset && el.dataset.r !== undefined) {
+          return { r: Number(el.dataset.r), c: Number(el.dataset.c) };
+        }
+        return null;
+      }
+
+      board.addEventListener('pointerdown', (e) => {
+        const cell = cellFromPoint(e.clientX, e.clientY);
+        if (!cell) return;
+        startCell = cell;
+        endCell = cell;
+        status.textContent = 'Area: 1';
+        render();
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!startCell) return;
+        const cell = cellFromPoint(e.clientX, e.clientY);
+        if (cell) {
+          endCell = cell;
+          const b = getBounds(startCell, endCell);
+          const inside = clues.filter(cl => contains(b, cl.r, cl.c));
+          status.textContent = inside.length === 1 ? `Area: ${area(b)} / ${inside[0].v}` : `Area: ${area(b)}`;
+          render();
+        }
+      });
+
+      window.addEventListener('pointerup', () => {
+        if (!startCell) return;
+        const b = getBounds(startCell, endCell || startCell);
+        if (startCell.r === b.bottom && startCell.c === b.right && b.top === b.bottom && b.left === b.right) {
+          const idx = placed.findIndex(p => contains(p.bounds, startCell.r, startCell.c));
+          if (idx !== -1) {
+            placed.splice(idx, 1);
+            startCell = endCell = null;
+            status.textContent = 'Rectangle cleared';
+            render();
+            return;
+          }
+        }
+        const inside = clues.filter(cl => contains(b, cl.r, cl.c));
+        const hasOverlap = placed.some(p => overlaps(p.bounds, b));
+        if (!hasOverlap && inside.length === 1 && area(b) === inside[0].v) {
+          placed.push({ bounds: b, color: colors[placed.length % colors.length] });
+          const total = placed.reduce((acc, p) => acc + area(p.bounds), 0);
+          status.textContent = total === 16 ? 'Solved! 16 / 16' : `Locked (${total}/16)`;
+          startCell = endCell = null;
+          render();
+        } else {
+          status.textContent = hasOverlap ? 'Overlaps tile' : 'Need 1 clue matching area';
+          startCell = endCell = null;
+          render(b);
+          setTimeout(() => render(), 300);
+        }
+      });
+
+      resetBtn.addEventListener('click', () => {
+        placed = [];
+        startCell = endCell = null;
+        status.textContent = 'Drag across cells';
+        render();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

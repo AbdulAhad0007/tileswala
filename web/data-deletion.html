@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Account &amp; Data Deletion — TilesWala</title>
+  <meta name="description" content="How to delete your local game data or optional cloud account data in TilesWala (com.devfordevs.tileswala)." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://tileswala-web.vercel.app/data-deletion" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="/" class="brand"><img src="/assets/icon.png" alt="TilesWala" /><span>TilesWala</span></a>
+      <nav class="nav-links">
+        <a href="/">Home</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+        <a href="/data-deletion" style="color:var(--text);">Data Deletion</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="legal-wrap">
+    <article class="legal-card">
+      <h1>Account &amp; Data Deletion</h1>
+      <p class="meta">App Package: <code>com.devfordevs.tileswala</code> · Developer: Abdul Ahad</p>
+
+      <p>TilesWala stores your game progress locally by default. If you created an optional cloud account for backup and leaderboards, you can request full deletion of your account and cloud data at any time.</p>
+
+      <h2>1. Delete Local Device Data (Guest Users)</h2>
+      <ul>
+        <li>Open Android <strong>Settings → Apps → TilesWala → Storage &amp; cache → Clear storage</strong>, or</li>
+        <li>Uninstall TilesWala from your device. All local progress, coins, and preferences are removed immediately.</li>
+      </ul>
+
+      <h2>2. Delete Optional Cloud Account &amp; Synced Data</h2>
+      <p>When you request cloud deletion, we permanently delete:</p>
+      <ul>
+        <li>Your authentication account (email &amp; user ID).</li>
+        <li>Your cloud save record in <code>game_saves</code> (scoped to <code>game_id = tileswala</code>).</li>
+        <li>Your leaderboard entry and rewarded-ad transaction records associated with your user ID.</li>
+      </ul>
+
+      <h2>3. Submit a Deletion Request</h2>
+      <p>Enter the email address linked to your TilesWala account below to generate a deletion request email, or email us directly at <a href="mailto:ahadabdul9976@gmail.com" style="color:var(--lavender);text-decoration:underline;">ahadabdul9976@gmail.com</a>. Requests are processed within <strong>7 business days</strong>.</p>
+
+      <form id="del-form" style="margin-top:16px;">
+        <input id="del-email" class="input-box" type="email" required placeholder="Your TilesWala account email" />
+        <input id="del-id" class="input-box" type="text" placeholder="Player ID (optional, e.g. TW-XXXXXXXX)" />
+        <button type="submit" class="btn btn-primary">Request Data Deletion</button>
+      </form>
+      <p id="del-msg" style="margin-top:12px;color:var(--success);display:none;"></p>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div>© 2026 TilesWala</div>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+        <a href="/data-deletion">Data Deletion</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('del-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const email = document.getElementById('del-email').value.trim();
+      const pid = document.getElementById('del-id').value.trim();
+      const subject = encodeURIComponent('TilesWala Data Deletion Request');
+      const body = encodeURIComponent(
+        'Please delete my TilesWala account and all associated cloud data (game_id: tileswala).\n\nAccount Email: ' +
+        email +
+        (pid ? '\nPlayer ID: ' + pid : '')
+      );
+      const msg = document.getElementById('del-msg');
+      msg.style.display = 'block';
+      msg.textContent = 'Opening your email app to send the deletion request to ahadabdul9976@gmail.com...';
+      window.location.href = 'mailto:ahadabdul9976@gmail.com?subject=' + subject + '&body=' + body;
+    });
+  </script>
+</body>
+</html>
